@@ -1,0 +1,23 @@
+name: keykeep
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: keykeep-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: keykeep
+      POSTGRES_PASSWORD: keykeep_dev_password
+      POSTGRES_DB: keykeep_dev
+    volumes:
+      - keykeep_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keykeep -d keykeep_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  keykeep_postgres_data:
